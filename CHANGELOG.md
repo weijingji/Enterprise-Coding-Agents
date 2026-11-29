@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-11-29)
+
+- API-change DoD gains test checkpoints, closing the last category without them: contract tests (request/response shape locked via at least one consumer-path test or equivalent assertion), full-suite regression after consumer updates, and the test-strategy granularity qualifier — structurally aligned with the other test-bearing DoD categories.
+- Known open design question (deferred): the config-change DoD category still has no test checkpoint — config changes rarely warrant new tests and are covered by the mechanical-verification gate; revisit alongside a broader config-DoD review.
+
 ## 0.1.2 (2026-11-29)
 
 Iteration driven by real-world usage feedback (direction drift between plan and implementation, oversized test suites, agents stuck without web escape hatches, rule governance):
