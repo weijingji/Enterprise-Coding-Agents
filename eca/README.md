@@ -1,3 +1,37 @@
-# eca
+# ECA — Enterprise Coding Agents（ZCode 插件）
 
-ECA (Enterprise Coding Agents) plugin package. Six coding subagents + orchestration-protocol skill + `/eca` command. See the repository root [README](../README.md)（[中文](../README.zh-CN.md)）for design sources, references, install, and validation status.
+6 个企业级编程智能体 + 编排协议技能 + `/eca` 命令入口。设计文档：`docs/superpowers/specs/2026-09-06-eca-plugin-design.md`；调研依据：`docs/research/2026-09-06-enterprise-code-standards-research.md`。
+
+## 安装（本地 marketplace）
+
+客户端 → Settings → Plugin Management → Discover → `+` → 本地目录 → 选择本仓库 `plugins/` → 安装并启用 `eca`。（`plugins/marketplace.json` 为 marketplace 清单，`source: "./eca"` 指向插件目录。）
+
+注意：安装缓存是拷贝（`~/.zcode/cli/plugins/cache/...`），改源码后需在客户端重装/刷新插件才生效。
+
+## 智能体一览
+
+| 名称（注册名） | 职责 | 工具 | 权限 |
+|---|---|---|---|
+| eca:code-architect | 影响面分析 + 方案设计（五原则自查） | Read/Glob/Grep/Bash/WebSearch/WebFetch | 只读 |
+| eca:code-implementer | TDD 实现 + 机械验证闭环 | Read/Write/Edit/Bash/Glob/Grep/WebFetch | 可写 |
+| eca:code-reviewer | 质量评审（可维护性/耦合/一致性/DoD） | 只读四工具（Read/Glob/Grep/Bash） | 只读 |
+| eca:security-reviewer | OWASP ASVS 分级安全评审 | 只读四工具（Read/Glob/Grep/Bash） | 只读 |
+| eca:test-engineer | 测试矩阵设计 + 补全 + 缺口报告 | Read/Write/Edit/Bash/Glob/Grep | 可写 |
+| eca:debugger | 系统化调试（复现→根因→最小修复→回归） | Read/Write/Edit/Bash/Glob/Grep/WebSearch/WebFetch | 可写 |
+
+编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库）。入口命令：`/eca`、`/eca review`、`/eca security`。
+
+## 模型分级路由
+
+设计要求两级模型：强能力模型（如 GLM-5.3 级）承载 6 个智能体的推理密集工作；轻量/多模态模型（如 GLM 5.3 Flash 级）预留给未来轻任务智能体（格式化/文档同步类）与图像验收场景（模型名 GLM-5.3/GLM 5.3 Flash 均为示例名，随版本演进以当时有效模型为准）。
+
+**机制结论（2026-09-08 闭合，依据 `agent-lab/SPIKE-REPORT.md`）**：ZCode 支持 per-agent `model` 字段路由；**无效模型名直接派发失败且无回退**——配置时必须用有效模型名。当前六智能体**省略 `model` 字段**（= 继承主会话强模型，符合默认路由意图）；待确认有效 Flash 级模型名后，为轻量智能体显式写入。模型名易变，配置须集中单点并记录升级路径（全局规则）。
+
+## 致谢与许可
+
+- 检查表与流程设计参考：[VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)（MIT，as-is 提供）——仅采其结构思路，内容按本项目调研逐条重写。
+- 标准依据：ISO/IEC 25010:2023、OWASP ASVS；流程参考 github/spec-kit、BMAD-METHOD、Anthropic Claude Code 最佳实践（见调研文档来源列表）。
+
+## 相关目录
+
+- `agent-lab/`：spike 机制验证（spike-market/、SPIKE-REPORT.md）与 demo-project 验收靶场。

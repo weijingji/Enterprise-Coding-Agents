@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2 (2026-11-29)
+
+Iteration driven by real-world usage feedback (direction drift between plan and implementation, oversized test suites, agents stuck without web escape hatches, rule governance):
+
+- **Direction locking**: architect output gains an "implementation guide" (ordered approach, settled decisions with rationale, anti-paths); the dispatch template carries a direction-lock line; implementer must not re-design settled direction — disagreements escalate instead of detouring.
+- **Test strategy over test sprawl**: architect now emits a four-part test strategy (layering with an explicit not-to-test list / risk-driven depth / behavior-unit granularity / size budget); implementer TDD gains granularity discipline (trivial changes exempt from red-first); test-engineer switches to risk-driven sampling with a test-budget field; DoD checklists add granularity checkpoints. Coverage is not reduced — redundant fineness is.
+- **Web-search escape hatch**: architect and debugger gain WebSearch/WebFetch with strict guardrails (trigger: ≥2 falsified hypotheses or external-dependency error signatures; source priority: official docs/changelog/issues > high-star projects > blogs; sanitized queries; query counts disclosed). Implementer gains WebFetch, docs-only, with sanitized URLs and queries. Reviewer/security stay local-only by design.
+- **Rules baseline & first-use alignment**: new `references/rules-baseline.md` (14 generalized engineering-governance rules + meta rules, scrubbed of machine/personal specifics); orchestration protocol §8 performs a read-only comparison against the host's own instruction rules on first use per session and proposes amendment suggestions — it never edits user files; user rules always take precedence.
+- **Reviewer expansion**: checklist reorganized into an always-on group (maintainability, error handling, coupling, consistency, complexity + new: concurrency & shared state, test quality, observability, dependency discipline, expectation alignment) and a diff-triggered group (performance anti-patterns; timezone/encoding/i18n); dispatch must carry the original request text; new output field "expectation-confirmation items" — definite mismatches veto via issues, suspected gaps are flagged for user ruling; issue categories extended to all checklist blocks.
+- Misc: terminology unified to "test strategy ④"; README tool tables aligned to actual frontmatter tools; model names marked as version-dependent examples; template slots for original-request text and DoD type.
+
 ## 0.1.1 (2026-09-08)
 
 - code-reviewer: added "error-handling integrity" checklist block (swallowed exceptions / silent failures); semantic-coupling item now explicitly sweeps literal error/status codes crossing function boundaries; workflow gains a mandatory legacy-code sweep step (findings listed separately, never silently dropped).
