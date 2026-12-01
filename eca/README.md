@@ -12,7 +12,7 @@
 
 | 名称（注册名） | 职责 | 工具 | 权限 |
 |---|---|---|---|
-| eca:code-architect | 影响面分析 + 方案设计（五原则自查） | Read/Glob/Grep/Bash/WebSearch/WebFetch | 只读 |
+| eca:code-architect | 影响面分析 + 方案设计（五原则自查）；参考项目拆解（五件套） | Read/Glob/Grep/Bash/WebSearch/WebFetch | 只读 |
 | eca:code-implementer | TDD 实现 + 机械验证闭环 | Read/Write/Edit/Bash/Glob/Grep/WebFetch | 可写 |
 | eca:code-reviewer | 质量评审（可维护性/耦合/一致性/DoD） | 只读四工具（Read/Glob/Grep/Bash） | 只读 |
 | eca:security-reviewer | OWASP ASVS 分级安全评审 | 只读四工具（Read/Glob/Grep/Bash） | 只读 |
@@ -20,7 +20,7 @@
 | eca:debugger | 系统化调试（复现→根因→最小修复→回归） | Read/Write/Edit/Bash/Glob/Grep/WebSearch/WebFetch | 可写 |
 | eca:product-analyst | 需求挖掘与领域澄清：产出需求澄清包（领域词汇表/显式假设/业务规则/边界询问/调研档案指针）；L2 必经，L1 条件触发 | Read/Glob/Grep/Bash/WebSearch/WebFetch | 只读+联网 |
 
-编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库、知识层（需求澄清包/项目经验库/调研档案））。入口命令：`/eca`、`/eca review`、`/eca security`。
+编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库、知识层（需求澄清包/项目经验库/调研档案/参考拆解库））。入口命令：`/eca`、`/eca review`、`/eca security`。
 
 ## 模型分级路由
 
@@ -39,7 +39,7 @@
 
 ## 知识根配置（可选）
 
-eca 的跨项目知识（调研档案）存放在一个可配置的知识根目录，按以下三级解析：
+eca 的跨项目知识（调研档案、参考拆解库 `references/`）存放在一个可配置的知识根目录，按以下三级解析：
 
 1. 环境变量 `ECA_KNOWLEDGE_ROOT`；
 2. `~/.config/eca/knowledge-root` 文件（内容为一行路径）；

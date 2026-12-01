@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-02)
+
+Knowledge layer, part 3 — reference-digest library:
+- New protocol §9.5: dissect existing projects/software into a five-file digest (overview / module map / key decisions / patterns & pitfalls / source & license) stored under the configurable knowledge root, reusable across projects and tasks. Generation is dispatched to the architect with an embedded LeanREA-style methodology (docs before code, route by file type, slice large files, batch probes, read-only on a pre-cloned copy); filing stays with the main session.
+- License guardrails on both ends: AGPL/GPL projects yield design facts only (no code copying) at generation; every consumed anchor must carry a license annotation with `source-and-license.md` as the authoritative record.
+- Lifecycle conventions: lowercase-hyphen slug directories, in-place re-dissection with date/commit records, consumer-triggered refresh on major upstream versions.
+- Dispatch template gains a "reference-digest anchors" slot (1–2 most relevant files + path + license annotation, progressive disclosure).
+
 ## 0.2.0 (2026-12-01)
 
 Knowledge layer, part 2 — a seventh role and a requirements-discovery gate:
