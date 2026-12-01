@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026-12-01)
+
+Knowledge layer, part 2 — a seventh role and a requirements-discovery gate:
+- New agent `eca:product-analyst`: requirements mining and domain clarification, producing a clarification pack (domain glossary / explicit assumptions with confidence / business rules / boundary questions ranked by impact / research-archive pointer). Web-enabled, read-only; full tier for L2 (default) and a lean three-part tier for conditional L1.
+- L2 pipeline now has two user gates: gate ① confirms the clarification pack (fix understanding) before architecture; gate ② confirms the design (fixes the plan) — the confirmed assumptions and business rules become direction-locked inputs the architect must not reopen.
+- Protocol §9.4: clarification packs are filed by the main session to `docs/requirements-brief.md`, consumed via anchor by the architect; research content is referenced by pointer inside the pack while the full seven-field archive is filed separately (no double-writing); research-archive file-name convention added.
+- Polish: knowledge-root decline semantics tightened to per-session; agent count references updated to seven.
+
 ## 0.1.5 (2026-12-01)
 
 Knowledge layer, part 1 (lessons library + research archives):

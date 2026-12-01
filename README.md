@@ -4,7 +4,7 @@
 
 **Works in ZCode and Claude Code.** One repo, both ecosystems: the plugin ships **two manifests** (`.zcode-plugin/` preferred by ZCode, `.claude-plugin/` read by Claude Code) and installs from any Git-hosted marketplace.
 
-A six-role coding agent group plus a gate-based **orchestration protocol**. The design premise: *reliability comes from mechanical gates and checklists, not from an agent's memory or mood on the day*. ECA exists to prevent the classic failure mode where a large feature or a wide refactor leaves loose ends that only get fixed when someone stumbles into them.
+A seven-role coding agent group plus a gate-based **orchestration protocol**. The design premise: *reliability comes from mechanical gates and checklists, not from an agent's memory or mood on the day*. ECA exists to prevent the classic failure mode where a large feature or a wide refactor leaves loose ends that only get fixed when someone stumbles into them.
 
 > **Status: stable (v0.1.1).** Ultimate test passed (2026-09-30, layered scoring, zero process-level defects): a local multi-GPU inference scheduler was built end-to-end by the agent group through an L2 pipeline — five implementation batches, 573 tests + real-GPU deployment acceptance with idempotent install/rollback drill, 7 review rejections all closed, and one real supply-chain fix loop (bash errexit fail-open root cause found and regression-locked). Prompts are written Chinese-first with English technical terms.
 
@@ -21,6 +21,7 @@ Both hosts get the same six subagents, the `orchestration-protocol` skill, and t
 
 | Component | Role |
 |---|---|
+| `eca:product-analyst` | Requirements mining & domain clarification: produces a clarification pack (domain glossary / explicit assumptions / business rules / boundary questions / research-archive pointer). Mandatory before L2 design, conditional for L1. Read-only + web research. |
 | `eca:code-architect` | Pre-implementation blast-radius analysis + design, checked against five agent-friendly codebase principles. Read-only. |
 | `eca:code-implementer` | TDD red-green-refactor implementation with a mechanical verification loop (build/type/lint/test evidence required to claim "done"). |
 | `eca:code-reviewer` | Maintainability review: ISO 25010 sub-characteristics, six dangerous coupling forms (semantic coupling emphasized), error-handling integrity, consistency, typed DoD check. Read-only. |

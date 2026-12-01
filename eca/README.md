@@ -1,6 +1,6 @@
 # ECA — Enterprise Coding Agents（ZCode 插件）
 
-6 个企业级编程智能体 + 编排协议技能 + `/eca` 命令入口。设计文档：`docs/superpowers/specs/2026-09-06-eca-plugin-design.md`；调研依据：`docs/research/2026-09-06-enterprise-code-standards-research.md`。
+7 个企业级编程智能体 + 编排协议技能 + `/eca` 命令入口。设计文档：`docs/superpowers/specs/2026-09-06-eca-plugin-design.md`；调研依据：`docs/research/2026-09-06-enterprise-code-standards-research.md`。
 
 ## 安装（本地 marketplace）
 
@@ -18,14 +18,15 @@
 | eca:security-reviewer | OWASP ASVS 分级安全评审 | 只读四工具（Read/Glob/Grep/Bash） | 只读 |
 | eca:test-engineer | 测试矩阵设计 + 补全 + 缺口报告 | Read/Write/Edit/Bash/Glob/Grep | 可写 |
 | eca:debugger | 系统化调试（复现→根因→最小修复→回归） | Read/Write/Edit/Bash/Glob/Grep/WebSearch/WebFetch | 可写 |
+| eca:product-analyst | 需求挖掘与领域澄清：产出需求澄清包（领域词汇表/显式假设/业务规则/边界询问/调研档案指针）；L2 必经，L1 条件触发 | Read/Glob/Grep/Bash/WebSearch/WebFetch | 只读+联网 |
 
-编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库、知识层（项目经验库/调研档案））。入口命令：`/eca`、`/eca review`、`/eca security`。
+编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库、知识层（需求澄清包/项目经验库/调研档案））。入口命令：`/eca`、`/eca review`、`/eca security`。
 
 ## 模型分级路由
 
-设计要求两级模型：强能力模型（如 GLM-5.3 级）承载 6 个智能体的推理密集工作；轻量/多模态模型（如 GLM 5.3 Flash 级）预留给未来轻任务智能体（格式化/文档同步类）与图像验收场景（模型名 GLM-5.3/GLM 5.3 Flash 均为示例名，随版本演进以当时有效模型为准）。
+设计要求两级模型：强能力模型（如 GLM-5.3 级）承载 7 个智能体的推理密集工作；轻量/多模态模型（如 GLM 5.3 Flash 级）预留给未来轻任务智能体（格式化/文档同步类）与图像验收场景（模型名 GLM-5.3/GLM 5.3 Flash 均为示例名，随版本演进以当时有效模型为准）。
 
-**机制结论（2026-09-08 闭合，依据 `agent-lab/SPIKE-REPORT.md`）**：ZCode 支持 per-agent `model` 字段路由；**无效模型名直接派发失败且无回退**——配置时必须用有效模型名。当前六智能体**省略 `model` 字段**（= 继承主会话强模型，符合默认路由意图）；待确认有效 Flash 级模型名后，为轻量智能体显式写入。模型名易变，配置须集中单点并记录升级路径（全局规则）。
+**机制结论（2026-09-08 闭合，依据 `agent-lab/SPIKE-REPORT.md`）**：ZCode 支持 per-agent `model` 字段路由；**无效模型名直接派发失败且无回退**——配置时必须用有效模型名。当前七智能体**省略 `model` 字段**（= 继承主会话强模型，符合默认路由意图）；待确认有效 Flash 级模型名后，为轻量智能体显式写入。模型名易变，配置须集中单点并记录升级路径（全局规则）。
 
 ## 致谢与许可
 
@@ -44,4 +45,4 @@ eca 的跨项目知识（调研档案）存放在一个可配置的知识根目�
 2. `~/.config/eca/knowledge-root` 文件（内容为一行路径）；
 3. 都未配置时，首次沉淀前询问一次，确认后写入该文件持久化，此后不再询问。
 
-若拒绝确认或路径不可写：仅做项目级沉淀（项目内 `knowledge/lessons.md` 与 `docs/research/`），不写配置文件，此后不再主动询问；随时完成上述任一配置即可重启该流程。
+若拒绝确认或路径不可写：仅做项目级沉淀（项目内 `knowledge/lessons.md` 与 `docs/research/`），不写配置文件，本会话内此后不再询问（拒绝状态不跨会话持久化）；随时完成上述任一配置即可重启该流程。
