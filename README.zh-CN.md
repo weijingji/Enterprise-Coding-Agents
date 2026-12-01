@@ -27,7 +27,7 @@
 | `eca:security-reviewer` | 基于 OWASP ASVS 的安全评审（默认 L1，级别可注入）。安全缺陷一票否决。只读；凭据内容永不入上下文。 |
 | `eca:test-engineer` | 由影响面生成测试矩阵（边界/异常/回归），报告覆盖缺口。 |
 | `eca:debugger` | 系统化调试：最小复现 → 证据链根因 → 最小修复 → 回归锁定。 |
-| `orchestration-protocol`（技能） | 任务分级（L0/L1/L2）、三级交付验收（系统项目级/功能任务级/fixbug 与体验完善级，含先确认后派发的级别确认门）、类型化 DoD 清单库、领域约束注入的 dispatch 模板、重试与上报规则。 |
+| `orchestration-protocol`（技能） | 任务分级（L0/L1/L2）、三级交付验收（系统项目级/功能任务级/fixbug 与体验完善级，含先确认后派发的级别确认门）、类型化 DoD 清单库、领域约束注入的 dispatch 模板、重试与上报规则、**知识层**（项目经验库 + 调研档案；知识根可配置：`ECA_KNOWLEDGE_ROOT` 环境变量 → `~/.config/eca/knowledge-root` 文件 → 首次使用时询问一次）。 |
 | `/eca` 命令 | 显式入口：`/eca [review|security|<任务>]`。 |
 
 ## 思路来源与参考文献

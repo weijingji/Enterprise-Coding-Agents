@@ -19,7 +19,7 @@
 | eca:test-engineer | 测试矩阵设计 + 补全 + 缺口报告 | Read/Write/Edit/Bash/Glob/Grep | 可写 |
 | eca:debugger | 系统化调试（复现→根因→最小修复→回归） | Read/Write/Edit/Bash/Glob/Grep/WebSearch/WebFetch | 可写 |
 
-编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库）。入口命令：`/eca`、`/eca review`、`/eca security`。
+编排方式见技能 `eca:orchestration-protocol`（任务分级 L0/L1/L2、交付验收三级、门禁规则、dispatch 模板、类型化 DoD 清单库、知识层（项目经验库/调研档案））。入口命令：`/eca`、`/eca review`、`/eca security`。
 
 ## 模型分级路由
 
@@ -35,3 +35,13 @@
 ## 相关目录
 
 - `agent-lab/`：spike 机制验证（spike-market/、SPIKE-REPORT.md）与 demo-project 验收靶场。
+
+## 知识根配置（可选）
+
+eca 的跨项目知识（调研档案）存放在一个可配置的知识根目录，按以下三级解析：
+
+1. 环境变量 `ECA_KNOWLEDGE_ROOT`；
+2. `~/.config/eca/knowledge-root` 文件（内容为一行路径）；
+3. 都未配置时，首次沉淀前询问一次，确认后写入该文件持久化，此后不再询问。
+
+若拒绝确认或路径不可写：仅做项目级沉淀（项目内 `knowledge/lessons.md` 与 `docs/research/`），不写配置文件，此后不再主动询问；随时完成上述任一配置即可重启该流程。

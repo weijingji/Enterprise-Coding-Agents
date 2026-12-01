@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 (2026-12-01)
+
+Knowledge layer, part 1 (lessons library + research archives):
+- New protocol §9: configurable knowledge root resolved via `ECA_KNOWLEDGE_ROOT` env var → `~/.config/eca/knowledge-root` file → ask-once on first deposit (main session only; declined roots degrade to project-local persistence for that session). No paths are baked into the plugin.
+- Project lessons library (`knowledge/lessons.md`): implementer and debugger report deposit suggestions in their output protocol; the main session curates and writes entries (dedup, dated). Consumption is progressive disclosure — dispatch injects only the 1–3 most relevant one-liners plus anchors, never full files.
+- Research archives: whoever researches produces a complete seven-field archive block in their report (including "what wasn't searched yet" and "follow-up triggers"); the main session files it (project `docs/research/`, or the knowledge root when cross-project value is high). Follow-up research resumes from the archive instead of repeating.
+- README gains an optional knowledge-root configuration section.
+
 ## 0.1.4 (2026-11-29)
 
 - Config-change DoD gains verification anchors, closing the last structural gap in the DoD library: effect verification (affected components pass a startup/reload smoke check or equivalent assertion under the new config) and full-suite regression under new defaults. Deliberately framed as verification evidence rather than new tests — config changes are usually behavior-equivalent and consume no test budget; no granularity qualifier added for the same reason. All six DoD categories now carry verification anchors.
