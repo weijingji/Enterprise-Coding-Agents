@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (2026-12-02)
+
+Coordinator discipline, five parts (protocol §10):
+- **10.1 Tiered dispatch**: risk × scope × reversibility decides the channel — full ECA pipeline / single ECA agent / raw subagent / main-session direct. Downgrades cut process, never verification (gate 2 unchanged).
+- **10.2 Dispatch slimming**: scope fences, anchor-based progressive disclosure, session strategy (fresh sessions for one-shot tasks, resumed sessions for iterative fixes), per-slot omission rules aligned with the dispatch template.
+- **10.3 Model-tier routing (portable policy, host-bound wiring)**: three tiers by role (top reasoning for the architect's design/dissection work; strong tier for judgment roles incl. main session; budget tier for mechanical work). The published plugin ships with no model names; users wire their own via a first-run assistant (list host models → map by tier semantics → confirm). On-demand advisor tier for hard rulings, triggered via user adjudication.
+- **10.4 Cost ledger**: one line per task in the knowledge root's `cost-ledger.md` (channel, agents, rejection rounds, tokens) — calibrates 10.1/10.3 with data instead of intuition; monthly review feeds the lessons library.
+- **10.5 Dual-mode requirements clarification loop**: fuzzy requirements go through main-session brainstorming first; the analyst marks boundary questions as [confirm-item] or [suggest-brainstorm]; escalations converge interactively (at most one round per dispatch, merged into one session) and flow back into the clarification pack.
+- New `scripts/validate.sh`: standing release-asset gate (frontmatter, version consistency, zero model names, zero machine-specific paths) — red/green tested.
+
 ## 0.2.1 (2026-12-02)
 
 Knowledge layer, part 3 — reference-digest library:

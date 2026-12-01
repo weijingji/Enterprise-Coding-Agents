@@ -6,7 +6,7 @@
       "name": "eca",
       "description": "Enterprise Coding Agents: seven specialized agents (analyst/architect/implementer/reviewer/security/test/debugger) plus an orchestration protocol with typed DoD checklists, three-level delivery acceptance, and mechanical verification gates. Works in ZCode and Claude Code.",
       "source": "./eca",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "developer-tools",
       "tags": [
         "zcode",

@@ -28,7 +28,7 @@ Both hosts get the same six subagents, the `orchestration-protocol` skill, and t
 | `eca:security-reviewer` | OWASP ASVS-based security review (default L1, level injectable). Security defects are a hard veto. Read-only; credentials never enter context. |
 | `eca:test-engineer` | Test matrix (boundary / exception / regression) derived from the impact list, coverage-gap reporting. |
 | `eca:debugger` | Systematic debugging: minimal repro → evidence-backed root cause → minimal fix → regression lock. |
-| `orchestration-protocol` (skill) | Task grading (L0/L1/L2), three-level delivery acceptance (system-project / feature-task / bugfix-polish with a confirm-before-dispatch gate), typed DoD checklist library, dispatch template for injecting domain constraints, retry/escalation rules, and a knowledge layer (clarification packs / project lessons library / research archives / reference-digest library with license-labeled anchors). |
+| `orchestration-protocol` (skill) | Task grading (L0/L1/L2), three-level delivery acceptance (system-project / feature-task / bugfix-polish with a confirm-before-dispatch gate), typed DoD checklist library, dispatch template for injecting domain constraints, retry/escalation rules, a knowledge layer (clarification packs / project lessons library / research archives / reference-digest library with license-labeled anchors), and a coordinator discipline (tiered dispatch: full pipeline / single agent / raw subagent / main-session direct; dispatch slimming; portable model-tier routing with a first-run setup assistant; cost ledger; dual-mode requirements clarification with brainstorm escalation loop). |
 | `/eca` command | Explicit entry point: `/eca [review\|security\|<task>]`. |
 
 ## Design sources & references
